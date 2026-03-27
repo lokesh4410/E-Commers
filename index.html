@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopVerse – Premium Product Catalog</title>
+  <meta name="description" content="Browse thousands of premium products with smart filters, wishlist, and cart. ShopVerse – your modern e-commerce destination." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header" role="banner">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="ShopVerse Home">
+      <div class="logo-icon" aria-hidden="true">🛍️</div>
+      <span class="logo-text">Shop<span>Verse</span></span>
+    </a>
+
+    <div class="search-bar" role="search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search products, categories..." aria-label="Search products" autocomplete="off" />
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-icon" id="cartBtn" aria-label="Open shopping cart">
+        🛒
+        <span class="cart-count" id="cartCount" aria-live="polite" aria-label="Cart items">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<main class="main-layout" id="main">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" aria-label="Product filters">
+    <div class="sidebar-header">
+      <h3>⚙️ Filters</h3>
+      <button class="btn-clear-filters" id="clearFilters" aria-label="Clear all filters">Clear All</button>
+    </div>
+
+    <!-- Categories -->
+    <section class="filter-section" aria-labelledby="cat-label">
+      <div class="filter-title" id="cat-label">Category</div>
+      <div class="category-list" id="categoryList" role="list"></div>
+    </section>
+
+    <!-- Price Range -->
+    <section class="filter-section" aria-labelledby="price-label">
+      <div class="filter-title" id="price-label">Price Range</div>
+      <div class="price-range-display">
+        <span id="priceMinDisplay">$0</span>
+        <span id="priceMaxDisplay">$1500</span>
+      </div>
+      <div class="range-slider" role="group" aria-label="Price range slider">
+        <div class="range-track" id="rangeTrack"></div>
+        <input type="range" id="priceMin" min="0" max="1500" value="0" step="10" aria-label="Minimum price" />
+        <input type="range" id="priceMax" min="0" max="1500" value="1500" step="10" aria-label="Maximum price" />
+      </div>
+    </section>
+
+    <!-- Rating -->
+    <section class="filter-section" aria-labelledby="rating-label">
+      <div class="filter-title" id="rating-label">Minimum Rating</div>
+      <div class="rating-options" role="group" aria-label="Rating filter">
+        <button class="rating-opt" data-rating="4.5" aria-pressed="false">
+          <span class="stars-mini">★★★★★</span> 4.5 &amp; up
+        </button>
+        <button class="rating-opt" data-rating="4" aria-pressed="false">
+          <span class="stars-mini">★★★★☆</span> 4.0 &amp; up
+        </button>
+        <button class="rating-opt" data-rating="3.5" aria-pressed="false">
+          <span class="stars-mini">★★★½☆</span> 3.5 &amp; up
+        </button>
+      </div>
+    </section>
+
+    <!-- Availability -->
+    <section class="filter-section" aria-labelledby="avail-label">
+      <div class="filter-title" id="avail-label">Availability</div>
+      <div class="toggle-group">
+        <label class="toggle-item">
+          <input type="checkbox" id="inStockToggle" aria-label="Show only in-stock items" />
+          <span class="toggle-switch"></span>
+          In Stock Only
+        </label>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ===== CATALOG ===== -->
+  <section class="catalog-area" aria-label="Product catalog">
+    <div class="catalog-toolbar">
+      <p class="results-info" id="resultsCount" aria-live="polite">Loading products…</p>
+
+      <label for="sortSelect" class="sr-only">Sort products</label>
+      <select class="sort-select" id="sortSelect" aria-label="Sort products by">
+        <option value="popular">Most Popular</option>
+        <option value="newest">Newest First</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+
+      <div class="view-btns" role="group" aria-label="View toggle">
+        <button class="view-btn active" id="viewGrid" aria-label="Grid view" aria-pressed="true">⊞</button>
+        <button class="view-btn" id="viewList" aria-label="List view" aria-pressed="false">☰</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid" role="list" aria-label="Products"></div>
+    <nav class="pagination" id="pagination" aria-label="Product pages"></nav>
+  </section>
+
+</main>
+
+<!-- ===== PRODUCT DETAIL MODAL ===== -->
+<div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close product details">✕</button>
+    <div class="modal-body">
+      <!-- Gallery -->
+      <div class="modal-gallery">
+        <img class="modal-main-img" id="modalMainImg" src="" alt="" />
+        <div class="modal-thumbs" id="modalThumbs" role="list" aria-label="Product images"></div>
+      </div>
+      <!-- Info -->
+      <div class="modal-info">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-rating">
+          <span class="stars" id="modalStars"></span>
+          <span class="rating-val" id="modalRatingVal"></span>
+          <span class="rating-count" id="modalRatingCount"></span>
+        </div>
+        <div class="modal-price">
+          <span class="price-current" id="modalPrice"></span>
+          <span id="modalOrigPrice"></span>
+        </div>
+        <span id="modalStock"></span>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-specs">
+          <div class="spec-title">Specifications</div>
+          <div class="spec-grid" id="modalSpecs"></div>
+        </div>
+        <div class="modal-actions">
+          <div class="qty-control">
+            <span>Quantity:</span>
+            <div class="qty-btns" role="group" aria-label="Quantity control">
+              <button class="qty-btn" id="modalQtyMinus" aria-label="Decrease quantity">−</button>
+              <span class="qty-val" id="modalQtyVal" aria-live="polite">1</span>
+              <button class="qty-btn" id="modalQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <button class="btn-modal-cart" id="modalCartBtn">🛒 Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+<aside class="cart-drawer" id="cartDrawer" role="complementary" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h2>🛒 Cart <span class="cart-count-badge" id="cartCountBadge">0</span></h2>
+    <button class="btn-icon" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-summary">
+      <div class="cart-summary-row">
+        <span>Subtotal</span><span id="cartSubtotal">$0.00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Shipping</span><span id="cartShipping">$0.00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Tax (8%)</span><span id="cartTax">$0.00</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total</span><strong id="cartTotal">$0.00</strong>
+      </div>
+    </div>
+    <button class="btn-checkout" id="checkoutBtn">✨ Checkout</button>
+    <button class="btn-continue" id="continueBtn">← Continue Shopping</button>
+  </div>
+</aside>
+
+<!-- ===== TOAST ===== -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<script src="data/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
